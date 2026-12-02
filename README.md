@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://egospace-wm.github.io/">
-    <img src="page/assets/images/teaser_v7.webp" width="100%" alt="EgoSpace: head motion, hand motion and scene geometry placed in one metric 3D space before generation, then verified physically">
+    <img src="assets/teaser.webp" width="100%" alt="EgoSpace: head motion, hand motion and scene geometry placed in one metric 3D space before generation, then verified physically">
   </a>
 </p>
 
@@ -28,7 +28,6 @@ EgoSpace places head motion, hand motion, and scene geometry in one metric 3D sp
 - [Table of Contents](#table-of-contents)
 - [Updates](#updates)
 - [Overview](#overview)
-  - [Pipeline](#pipeline)
   - [Repository Structure](#repository-structure)
 - [Get Started](#get-started)
   - [Installation](#installation)
@@ -52,15 +51,6 @@ Egocentric world models generate first-person interactions from head and hand ac
 - **Geometry-aligned actions.** Head motion, hand motion (MANO) and the initial-frame scene (Depth Pro point cloud) are placed in one metric 3D space anchored at the initial camera and rendered together, with one shared z-buffer, into a single **action video**. A trainable action branch injects this video into a frozen **Wan 2.1** I2V backbone.
 - **Physics-based verification.** Counterfactual hand edits test whether objects respond to the commanded action, and dexterous execution in simulation tests whether a physical hand could reproduce the generated interaction.
 
-### Pipeline
-
-```
-first frame ─► Depth Pro ─► point cloud ─┐
-camera trajectory ───────────────────────┼─► joint render (one z-buffer) ─► action video + mask ─► EgoSpace (Wan 2.1 + action branch) ─► video
-hand MANO tracks ─► MANO meshes ─────────┘                                                         ▲
-                                                               prompt + 3 object views ────────────┘
-```
-
 ### Repository Structure
 
 ```
@@ -80,7 +70,7 @@ hand MANO tracks ─► MANO meshes ─────────┘              
 │   ├── preprocess.py        # CLI: first frame + camera + MANO → control.mp4 + control_mask.mp4
 │   └── inference.py         # CLI: first frame + control video/mask + camera + 3 object views + prompt → video
 ├── data/                    # the two Counterfactual Action Following clips of the project page
-├── page/                    # project page source
+├── assets/                  # README figures
 └── checkpoints/             # weights (not in git, see below)
 ```
 
